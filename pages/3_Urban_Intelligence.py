@@ -129,16 +129,23 @@ with tab_map:
                 get_radius=65,
                 pickable=True,
             )
-        st.pydeck_chart(pdk.Deck(layers=[layer], initial_view_state=view_state, tooltip={"text": "{target_category} ({borough})"}))
+        st.pydeck_chart(
+            pdk.Deck(
+                map_style="dark",
+                layers=[layer],
+                initial_view_state=view_state,
+                tooltip={"text": "{target_category} ({borough})"},
+            )
+        )
 
 with tab_trends:
     c1, c2 = st.columns(2)
     monthly = filtered.groupby("month").size().reset_index(name="Count")
-    fig_m = px.line(monthly, x="month", y="Count", markers=True, title="Monthly Grievance Volume (2024)", color_discrete_sequence=["#0F766E"])
+    fig_m = px.line(monthly, x="month", y="Count", markers=True, title="Monthly Grievance Volume (2024)", labels={"month": "Month"}, color_discrete_sequence=["#0F766E"])
     c1.plotly_chart(fig_m, use_container_width=True)
 
     seasonal = filtered.groupby("season").size().reindex(["Winter", "Spring", "Summer", "Autumn"]).reset_index(name="Count")
-    fig_s = px.bar(seasonal, x="season", y="Count", title="Seasonal Distribution", color_discrete_sequence=["#D97706"])
+    fig_s = px.bar(seasonal, x="season", y="Count", title="Seasonal Distribution", labels={"season": "Season"}, color_discrete_sequence=["#D97706"])
     c2.plotly_chart(fig_s, use_container_width=True)
 
     ag_perf = (
@@ -151,6 +158,7 @@ with tab_trends:
     fig_ag = px.bar(
         ag_perf, x="agency", y="median", hover_data=["count"],
         title="Median Resolution Hours by Top Agencies",
+        labels={"agency": "Agency", "median": "Median Resolution (hrs)"},
         color_discrete_sequence=["#1E293B"],
     )
     st.plotly_chart(fig_ag, use_container_width=True)
@@ -166,6 +174,16 @@ with tab_anomalies:
         a1, a2 = st.columns(2)
         a1.metric("Borough-Day Profiles Evaluated", iso_info["profiles_evaluated"])
         a2.metric("Anomalous Profiles Flagged (5%)", iso_info["anomalies_flagged"])
-        st.dataframe(pd.DataFrame(iso_info["top_anomalies"]), hide_index=True, use_container_width=True)
+        anom_df = pd.DataFrame(iso_info["top_anomalies"]).rename(columns={
+            "created_day": "Date",
+            "borough": "Borough",
+            "complaint_count": "Sampled Count",
+            "unique_categories": "Unique Categories",
+            "median_res_hours": "Median Resolution (hrs)",
+            "anomaly_score": "Anomaly Score",
+        })
+        anom_df["Median Resolution (hrs)"] = anom_df["Median Resolution (hrs)"].round(2)
+        anom_df["Anomaly Score"] = anom_df["Anomaly Score"].round(4)
+        st.dataframe(anom_df, hide_index=True, use_container_width=True)
     else:
         st.info("Run Phase 4 unsupervised learning to populate anomaly detection results.")

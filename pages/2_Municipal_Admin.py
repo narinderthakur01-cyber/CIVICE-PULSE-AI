@@ -131,6 +131,9 @@ with col_manage:
             f"| Rule-Suggested Priority: `{row['Suggested Priority']}`"
         )
 
+        if "admin_update_msg" in st.session_state:
+            st.success(st.session_state.pop("admin_update_msg"))
+
         with st.form("admin_update_form"):
             new_status = st.selectbox("Update Status", VALID_STATUSES, index=list(VALID_STATUSES).index(row["Status"]))
             new_priority = st.selectbox("Priority (Override)", VALID_PRIORITIES, index=list(VALID_PRIORITIES).index(row["Priority"]))
@@ -150,7 +153,7 @@ with col_manage:
                         department_code=new_dept,
                         remarks=remarks,
                     )
-                st.success(f"Updated {selected_tid} to `{new_status}`.")
+                st.session_state["admin_update_msg"] = f"Updated {selected_tid} to `{new_status}`."
                 st.rerun()
 
 with col_charts:
@@ -159,8 +162,10 @@ with col_charts:
         df["Category"].value_counts().reset_index(),
         x="count", y="Category", orientation="h",
         title="Registered Complaints by Category",
+        labels={"count": "Complaints"},
         color_discrete_sequence=["#0F766E"],
     )
+    c_cat.update_xaxes(dtick=1)
     c_cat.update_layout(height=280, margin=dict(l=10, r=10, t=40, b=10))
     st.plotly_chart(c_cat, use_container_width=True)
 

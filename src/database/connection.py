@@ -21,7 +21,7 @@ def get_database_url() -> str:
             return str(st.secrets["DATABASE_URL"])
     except Exception:
         pass
-    return os.getenv("DATABASE_URL", DATABASE_URL)
+    return os.getenv("DATABASE_URL", "").strip() or DATABASE_URL
 
 
 def create_db_engine(url: str = None):

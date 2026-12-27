@@ -82,7 +82,18 @@ with tab_nlp:
         if nlp_img.exists():
             st.image(str(nlp_img), caption="NLP Model Comparison", use_container_width=True)
         st.subheader("Sample Text Normalization & TF-IDF Keyword Extraction")
-        st.dataframe(pd.DataFrame(nlp["preprocessing_examples"]), hide_index=True, use_container_width=True)
+        examples_rows = [
+            {
+                "Raw Text": ex["raw_text"],
+                "Processed Text": ex["processed_text"],
+                "Actual Category": ex["actual_category"],
+                "Top TF-IDF Keywords": ", ".join(
+                    [f"{kw} ({score:.2f})" for kw, score in ex.get("top_keywords", [])]
+                ),
+            }
+            for ex in nlp["preprocessing_examples"]
+        ]
+        st.dataframe(pd.DataFrame(examples_rows), hide_index=True, use_container_width=True)
 
 with tab_dl:
     if not dl:

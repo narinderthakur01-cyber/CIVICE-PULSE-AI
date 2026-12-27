@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -46,8 +48,36 @@ DEPARTMENTS = [
 ]
 
 
+def ensure_database_exists(db_url: str) -> None:
+    """Create the target PostgreSQL database if it does not already exist."""
+    url_obj = make_url(db_url)
+    if not url_obj.drivername.startswith("postgresql"):
+        return
+    target_db = url_obj.database
+    if not target_db:
+        return
+    maint_url = url_obj.set(database="postgres")
+    maint_engine = create_engine(maint_url, isolation_level="AUTOCOMMIT")
+    try:
+        with maint_engine.connect() as conn:
+            exists = conn.execute(
+                text("SELECT 1 FROM pg_database WHERE datname = :name"),
+                {"name": target_db},
+            ).scalar()
+            if not exists:
+                conn.execute(text(f'CREATE DATABASE "{target_db}"'))
+                print(f"Created PostgreSQL database '{target_db}'.")
+            else:
+                print(f"PostgreSQL database '{target_db}' already exists.")
+    finally:
+        maint_engine.dispose()
+
+
 def init_database(db_url: str = None, historical_limit: int = 5000) -> None:
-    engine = create_db_engine(db_url)
+    from src.database.connection import get_database_url
+    resolved_url = db_url or get_database_url()
+    ensure_database_exists(resolved_url)
+    engine = create_db_engine(resolved_url)
     Base.metadata.create_all(bind=engine)
     print("Database tables verified/created.")
 

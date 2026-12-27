@@ -176,3 +176,16 @@ def test_database_auth_rbac_and_persistence(tmp_path):
         )
         assert updated.status == "RESOLVED"
         assert updated.final_priority == "HIGH"
+
+
+def test_db_url_special_char_password_encoding(monkeypatch):
+    from config.settings import build_database_url
+    monkeypatch.setenv("DATABASE_URL", "")
+    monkeypatch.setenv("PG_HOST", "localhost")
+    monkeypatch.setenv("PG_PORT", "5432")
+    monkeypatch.setenv("PG_USER", "postgres")
+    monkeypatch.setenv("PG_PASSWORD", "p@ss:w#rd/1")
+    monkeypatch.setenv("PG_DB", "civicpulse_db")
+    url = build_database_url()
+    assert "p%40ss%3Aw%23rd%2F1" in url
+    assert url.endswith("/civicpulse_db")

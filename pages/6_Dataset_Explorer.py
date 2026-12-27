@@ -96,4 +96,5 @@ with tab_eda:
             cols = st.columns(2)
             for j, col in enumerate(cols):
                 if i + j < len(imgs):
-                    col.image(str(imgs[i + j]), caption=imgs[i + j].name, use_container_width=True)
+                    clean_caption = imgs[i + j].stem.replace("_", " ").title()
+                    col.image(str(imgs[i + j]), caption=clean_caption, use_container_width=True)

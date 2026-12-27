@@ -16,4 +16,5 @@
 | `test_database_auth_rbac_and_persistence` | Argon2id password hashing, Citizen-only public registration, cross-user tracking isolation (`PermissionError`), Citizen blocked from admin updates, Admin status/priority updates, cross-session DB persistence | PASSED |
 
 ## Additional Verification Notes
-- End-to-end PostgreSQL 18 initialization (`scripts/init_db.py`) and live Streamlit UI screenshot capture require the local PostgreSQL password or Neon `DATABASE_URL` in `.env`.
+- **Live PostgreSQL 18 Initialization (`scripts/init_db.py`):** Created `civicpulse_db`, verified all 7 tables (`users`: 2 initial + 1 E2E test citizen, `departments`: 10, `complaints`: 1 initial + `CP-8FB06528` E2E, `historical_grievances`: 5,000), and verified Argon2id authentication.
+- **Live Streamlit Server (`http://localhost:8501`):** Cleared stale process (`PID 30800`), restarted cleanly on `http://localhost:8501`, and executed 9-step browser E2E verification covering Citizen Registration, Duplicate Registration Rejection, Invalid Password Rejection, Citizen Login, RBAC (`CITIZEN` denied on `Municipal Admin`), Complaint Registration (`CP-8FB06528`), Sign Out, Admin Login, and Admin Console Triage visibility.
