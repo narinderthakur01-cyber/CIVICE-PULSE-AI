@@ -1,0 +1,155 @@
+[
+  {
+    "filename": "documentation/screenshots/deep_learning/01_ann_training_curves.png",
+    "description": "Feedforward ANN training and validation loss/accuracy curves.",
+    "related_module": "Deep Learning",
+    "creation_date": "2026-12-27 23:10",
+    "suggested_report_chapter": "Chapter 24: Deep Learning",
+    "suggested_figure_caption": "Feedforward ANN training and validation loss/accuracy curves.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/deep_learning/02_neural_text_training_curves.png",
+    "description": "Neural Text Classifier (Embedding + GAP1D) training and validation curves.",
+    "related_module": "Deep Learning",
+    "creation_date": "2026-12-27 23:10",
+    "suggested_report_chapter": "Chapter 24: Deep Learning",
+    "suggested_figure_caption": "Neural Text Classifier (Embedding + GAP1D) training and validation curves.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/deep_learning/03_ml_vs_dl_comparison.png",
+    "description": "Traditional ML vs. Deep Learning held-out test comparison.",
+    "related_module": "Deep Learning",
+    "creation_date": "2026-12-27 23:11",
+    "suggested_report_chapter": "Chapter 28: Model Evaluation",
+    "suggested_figure_caption": "Traditional ML vs. Deep Learning held-out test comparison.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/eda/01_complaint_category_distribution.png",
+    "description": "Distribution of top 12 NYC 311 complaint categories plus Other.",
+    "related_module": "EDA",
+    "creation_date": "2026-12-27 22:59",
+    "suggested_report_chapter": "Chapter 17: EDA",
+    "suggested_figure_caption": "Distribution of top 12 NYC 311 complaint categories plus Other.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/eda/02_missing_values_summary.png",
+    "description": "Missing value percentage across raw NYC 311 columns.",
+    "related_module": "EDA",
+    "creation_date": "2026-12-27 22:59",
+    "suggested_report_chapter": "Chapter 16: Dataset Description",
+    "suggested_figure_caption": "Missing value percentage across raw NYC 311 columns.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/eda/03_resolution_duration_distribution.png",
+    "description": "Raw vs. log1p-transformed resolution duration distribution.",
+    "related_module": "EDA",
+    "creation_date": "2026-12-27 22:59",
+    "suggested_report_chapter": "Chapter 17: EDA",
+    "suggested_figure_caption": "Raw vs. log1p-transformed resolution duration distribution.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/eda/04_monthly_seasonal_trends.png",
+    "description": "Monthly complaint volume and seasonal distribution across 2024.",
+    "related_module": "EDA",
+    "creation_date": "2026-12-27 22:59",
+    "suggested_report_chapter": "Chapter 17: EDA",
+    "suggested_figure_caption": "Monthly complaint volume and seasonal distribution across 2024.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/eda/05_borough_and_agency_performance.png",
+    "description": "Complaints by NYC borough and median resolution hours by top 8 agencies.",
+    "related_module": "EDA",
+    "creation_date": "2026-12-27 23:00",
+    "suggested_report_chapter": "Chapter 17: EDA",
+    "suggested_figure_caption": "Complaints by NYC borough and median resolution hours by top 8 agencies.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/eda/06_correlation_heatmap.png",
+    "description": "Correlation matrix of numerical registration features and resolution duration.",
+    "related_module": "EDA",
+    "creation_date": "2026-12-27 23:00",
+    "suggested_report_chapter": "Chapter 17: EDA",
+    "suggested_figure_caption": "Correlation matrix of numerical registration features and resolution duration.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/nlp/01_nlp_model_comparison.png",
+    "description": "Text-only classification benchmark: BoW vs. TF-IDF Unigram & Bigram.",
+    "related_module": "NLP",
+    "creation_date": "2026-12-27 23:06",
+    "suggested_report_chapter": "Chapter 23: NLP Methodology",
+    "suggested_figure_caption": "Text-only classification benchmark: BoW vs. TF-IDF Unigram & Bigram.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/supervised_ml/01_classification_confusion_matrix.png",
+    "description": "Confusion matrix for Tuned Logistic Regression on 20% held-out test set.",
+    "related_module": "Supervised ML",
+    "creation_date": "2026-12-27 23:07",
+    "suggested_report_chapter": "Chapter 27: Results & Discussion",
+    "suggested_figure_caption": "Confusion matrix for Tuned Logistic Regression on 20% held-out test set.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/supervised_ml/02_classification_model_comparison.png",
+    "description": "Accuracy and Macro F1 comparison across 5 supervised classifiers.",
+    "related_module": "Supervised ML",
+    "creation_date": "2026-12-27 23:07",
+    "suggested_report_chapter": "Chapter 28: Model Evaluation",
+    "suggested_figure_caption": "Accuracy and Macro F1 comparison across 5 supervised classifiers.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/supervised_ml/03_regression_residuals_and_fit.png",
+    "description": "Residual distribution and Actual vs. Predicted plot for best regressor.",
+    "related_module": "Supervised ML",
+    "creation_date": "2026-12-27 23:08",
+    "suggested_report_chapter": "Chapter 28: Model Evaluation",
+    "suggested_figure_caption": "Residual distribution and Actual vs. Predicted plot for best regressor.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/supervised_ml/04_regression_model_comparison.png",
+    "description": "MAE and RMSE comparison across 5 regression models on temporal test set.",
+    "related_module": "Supervised ML",
+    "creation_date": "2026-12-27 23:08",
+    "suggested_report_chapter": "Chapter 28: Model Evaluation",
+    "suggested_figure_caption": "MAE and RMSE comparison across 5 regression models on temporal test set.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/unsupervised_ml/01_kmeans_elbow_and_silhouette.png",
+    "description": "K-Means Elbow inertia and Silhouette scores for k=2..10.",
+    "related_module": "Unsupervised ML",
+    "creation_date": "2026-12-27 23:03",
+    "suggested_report_chapter": "Chapter 22: Unsupervised ML",
+    "suggested_figure_caption": "K-Means Elbow inertia and Silhouette scores for k=2..10.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/unsupervised_ml/02_spatial_hotspot_clusters.png",
+    "description": "K-Means spatial clusters vs. DBSCAN Haversine density hotspots.",
+    "related_module": "Unsupervised ML",
+    "creation_date": "2026-12-27 23:03",
+    "suggested_report_chapter": "Chapter 22: Unsupervised ML",
+    "suggested_figure_caption": "K-Means spatial clusters vs. DBSCAN Haversine density hotspots.",
+    "verification_status": "VERIFIED_300DPI"
+  },
+  {
+    "filename": "documentation/screenshots/unsupervised_ml/03_pca_and_anomaly_detection.png",
+    "description": "2D PCA projection and Isolation Forest borough-day anomaly signals.",
+    "related_module": "Unsupervised ML",
+    "creation_date": "2026-12-27 23:03",
+    "suggested_report_chapter": "Chapter 22: Unsupervised ML",
+    "suggested_figure_caption": "2D PCA projection and Isolation Forest borough-day anomaly signals.",
+    "verification_status": "VERIFIED_300DPI"
+  }
+]

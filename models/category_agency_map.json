@@ -1,0 +1,15 @@
+{
+  "Abandoned Vehicle": "NYPD",
+  "Blocked Driveway": "NYPD",
+  "Dirty Condition": "DSNY",
+  "HEAT/HOT WATER": "HPD",
+  "Illegal Parking": "NYPD",
+  "Noise - Commercial": "NYPD",
+  "Noise - Residential": "NYPD",
+  "Noise - Street/Sidewalk": "NYPD",
+  "Other": "DSNY",
+  "PAINT/PLASTER": "HPD",
+  "PLUMBING": "HPD",
+  "Street Condition": "DOT",
+  "UNSANITARY CONDITION": "HPD"
+}

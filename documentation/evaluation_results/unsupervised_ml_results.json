@@ -1,0 +1,92 @@
+{
+  "kmeans": {
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "inertias": [
+      83505.75,
+      52909.21,
+      38261.68,
+      28413.25,
+      22893.48,
+      19356.6,
+      16895.09,
+      15148.19,
+      13672.47
+    ],
+    "silhouettes": [
+      0.3992,
+      0.445,
+      0.4657,
+      0.4303,
+      0.4347,
+      0.4012,
+      0.4012,
+      0.3928,
+      0.3817
+    ],
+    "best_k": 4,
+    "best_silhouette": 0.4657
+  },
+  "dbscan": {
+    "sample_size": 12000,
+    "eps_km": 0.5,
+    "min_samples": 25,
+    "clusters_found": 36,
+    "noise_pct": 26.38
+  },
+  "isolation_forest": {
+    "profiles_evaluated": 72,
+    "anomalies_flagged": 4,
+    "contamination": 0.05,
+    "top_anomalies": [
+      {
+        "created_day": "2024-12-01",
+        "borough": "UNSPECIFIED",
+        "complaint_count": 2,
+        "unique_categories": 2,
+        "median_res_hours": 248.3791666666667,
+        "anomaly_score": -0.06565678417422716
+      },
+      {
+        "created_day": "2024-01-01",
+        "borough": "UNSPECIFIED",
+        "complaint_count": 4,
+        "unique_categories": 3,
+        "median_res_hours": 1120.7970833333334,
+        "anomaly_score": -0.05411045686873217
+      },
+      {
+        "created_day": "2024-02-01",
+        "borough": "UNSPECIFIED",
+        "complaint_count": 4,
+        "unique_categories": 4,
+        "median_res_hours": 1272.8230555555556,
+        "anomaly_score": -0.051462601877104164
+      },
+      {
+        "created_day": "2024-07-01",
+        "borough": "UNSPECIFIED",
+        "complaint_count": 5,
+        "unique_categories": 4,
+        "median_res_hours": 756.6147222222222,
+        "anomaly_score": -0.010643253965177957
+      }
+    ]
+  },
+  "pca": {
+    "explained_variance_ratio": [
+      0.556,
+      0.2602
+    ],
+    "cumulative_variance_2d": 0.8162
+  }
+}

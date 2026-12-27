@@ -1,0 +1,183 @@
+{
+  "rows": 75000,
+  "columns": 16,
+  "duplicate_rows": 0,
+  "duplicate_unique_keys": 0,
+  "date_range": {
+    "min_created": "2024-01-01 00:00:00",
+    "max_created": "2024-12-01 16:20:21"
+  },
+  "valid_coordinates_count": 73702,
+  "valid_nyc_bbox_count": 73702,
+  "resolved_with_closed_date": 73547,
+  "negative_resolution_hours_count": 31,
+  "positive_resolution_hours_stats": {
+    "count": 73516,
+    "mean": 357.19,
+    "median": 9.47,
+    "p90": 592.34,
+    "p99": 7650.53,
+    "max": 25139.89
+  },
+  "descriptor_word_count_stats": {
+    "non_empty_pct": 96.33,
+    "mean_words": 2.31,
+    "median_words": 2.0,
+    "max_words": 10
+  },
+  "unique_complaint_types": 162,
+  "unique_agencies": 15,
+  "top_20_complaint_types": {
+    "Illegal Parking": 11424,
+    "Noise - Residential": 6382,
+    "HEAT/HOT WATER": 5161,
+    "Blocked Driveway": 3673,
+    "Noise - Street/Sidewalk": 2851,
+    "UNSANITARY CONDITION": 2835,
+    "Abandoned Vehicle": 1786,
+    "Street Condition": 1649,
+    "PAINT/PLASTER": 1492,
+    "Dirty Condition": 1472,
+    "PLUMBING": 1395,
+    "Noise - Commercial": 1363,
+    "Water System": 1240,
+    "Derelict Vehicles": 1234,
+    "Noise": 1187,
+    "Encampment": 1118,
+    "Illegal Dumping": 1093,
+    "DOOR/WINDOW": 1068,
+    "Homeless Person Assistance": 1023,
+    "WATER LEAK": 937
+  },
+  "top_15_agencies": {
+    "NYPD": 31346,
+    "HPD": 15864,
+    "DSNY": 7969,
+    "DOT": 4707,
+    "DEP": 3998,
+    "DPR": 3313,
+    "DOB": 2500,
+    "DOHMH": 2072,
+    "DHS": 1375,
+    "TLC": 703,
+    "EDC": 690,
+    "DCWP": 430,
+    "DOE": 28,
+    "OTI": 4,
+    "3-1-1": 1
+  },
+  "borough_distribution": {
+    "BROOKLYN": 23910,
+    "QUEENS": 18192,
+    "MANHATTAN": 16039,
+    "BRONX": 14101,
+    "STATEN ISLAND": 2702,
+    "Unspecified": 56
+  },
+  "status_distribution": {
+    "Closed": 74095,
+    "In Progress": 697,
+    "Pending": 118,
+    "Open": 44,
+    "Assigned": 38,
+    "Started": 8
+  },
+  "missing_summary": {
+    "unique_key": {
+      "null_count": 0,
+      "null_pct": 0.0,
+      "nunique": 75000,
+      "dtype": "int64"
+    },
+    "created_date": {
+      "null_count": 0,
+      "null_pct": 0.0,
+      "nunique": 61640,
+      "dtype": "object"
+    },
+    "closed_date": {
+      "null_count": 1453,
+      "null_pct": 1.94,
+      "nunique": 59243,
+      "dtype": "object"
+    },
+    "agency": {
+      "null_count": 0,
+      "null_pct": 0.0,
+      "nunique": 15,
+      "dtype": "object"
+    },
+    "agency_name": {
+      "null_count": 0,
+      "null_pct": 0.0,
+      "nunique": 15,
+      "dtype": "object"
+    },
+    "complaint_type": {
+      "null_count": 0,
+      "null_pct": 0.0,
+      "nunique": 162,
+      "dtype": "object"
+    },
+    "descriptor": {
+      "null_count": 2754,
+      "null_pct": 3.67,
+      "nunique": 694,
+      "dtype": "object"
+    },
+    "location_type": {
+      "null_count": 9124,
+      "null_pct": 12.17,
+      "nunique": 100,
+      "dtype": "object"
+    },
+    "incident_zip": {
+      "null_count": 787,
+      "null_pct": 1.05,
+      "nunique": 225,
+      "dtype": "float64"
+    },
+    "incident_address": {
+      "null_count": 2552,
+      "null_pct": 3.4,
+      "nunique": 43100,
+      "dtype": "object"
+    },
+    "street_name": {
+      "null_count": 2555,
+      "null_pct": 3.41,
+      "nunique": 5221,
+      "dtype": "object"
+    },
+    "borough": {
+      "null_count": 0,
+      "null_pct": 0.0,
+      "nunique": 6,
+      "dtype": "object"
+    },
+    "status": {
+      "null_count": 0,
+      "null_pct": 0.0,
+      "nunique": 6,
+      "dtype": "object"
+    },
+    "resolution_description": {
+      "null_count": 1507,
+      "null_pct": 2.01,
+      "nunique": 457,
+      "dtype": "object"
+    },
+    "latitude": {
+      "null_count": 1298,
+      "null_pct": 1.73,
+      "nunique": 45060,
+      "dtype": "float64"
+    },
+    "longitude": {
+      "null_count": 1298,
+      "null_pct": 1.73,
+      "nunique": 45059,
+      "dtype": "float64"
+    }
+  }
+}

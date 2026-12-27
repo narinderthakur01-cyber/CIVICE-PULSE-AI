@@ -1,0 +1,72 @@
+{
+  "cleaned_rows": 75000,
+  "top_12_categories": [
+    "Illegal Parking",
+    "Noise - Residential",
+    "HEAT/HOT WATER",
+    "Blocked Driveway",
+    "Noise - Street/Sidewalk",
+    "UNSANITARY CONDITION",
+    "Abandoned Vehicle",
+    "Street Condition",
+    "PAINT/PLASTER",
+    "Dirty Condition",
+    "PLUMBING",
+    "Noise - Commercial"
+  ],
+  "target_category_counts": {
+    "Other": 33517,
+    "Illegal Parking": 11424,
+    "Noise - Residential": 6382,
+    "HEAT/HOT WATER": 5161,
+    "Blocked Driveway": 3673,
+    "Noise - Street/Sidewalk": 2851,
+    "UNSANITARY CONDITION": 2835,
+    "Abandoned Vehicle": 1786,
+    "Street Condition": 1649,
+    "PAINT/PLASTER": 1492,
+    "Dirty Condition": 1472,
+    "PLUMBING": 1395,
+    "Noise - Commercial": 1363
+  },
+  "borough_counts": {
+    "BROOKLYN": 23910,
+    "QUEENS": 18192,
+    "MANHATTAN": 16039,
+    "BRONX": 14101,
+    "STATEN ISLAND": 2702,
+    "UNSPECIFIED": 56
+  },
+  "season_counts": {
+    "Winter": 18750,
+    "Spring": 18750,
+    "Summer": 18750,
+    "Autumn": 18750
+  },
+  "agency_median_resolution_hours": {
+    "NYPD": 0.96,
+    "DOHMH": 20.71,
+    "DEP": 28.97,
+    "DSNY": 32.01,
+    "DOT": 48.03,
+    "HPD": 95.58,
+    "DOB": 397.81,
+    "DPR": 589.51
+  },
+  "resolution_hours_summary": {
+    "count": 73516,
+    "median": 9.47,
+    "mean": 357.19,
+    "p90": 592.34,
+    "p95": 1711.6,
+    "p99": 7650.53
+  },
+  "figures_generated": [
+    "01_complaint_category_distribution.png",
+    "02_missing_values_summary.png",
+    "03_resolution_duration_distribution.png",
+    "04_monthly_seasonal_trends.png",
+    "05_borough_and_agency_performance.png",
+    "06_correlation_heatmap.png"
+  ]
+}
