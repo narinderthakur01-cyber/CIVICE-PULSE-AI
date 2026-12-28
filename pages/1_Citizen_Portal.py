@@ -39,7 +39,7 @@ if not auth_user:
 
 predictor = load_predictor()
 if not predictor.is_ready():
-    st.error("ML models are not yet available in `models/`. Please complete Phase 3 training.")
+    st.error("Trained model artifacts were not found in `models/`. See `RUN_AND_DEPLOY.md` for setup instructions.")
     st.stop()
 
 tab_submit, tab_history, tab_track = st.tabs([
@@ -180,6 +180,8 @@ with tab_history:
         if not rows:
             st.info("You have not submitted any complaints yet.")
         else:
+            if any(c.is_demo for c in rows):
+                st.caption("Records marked **Sample / Demo** are seeded demonstration entries.")
             data = [
                 {
                     "Tracking ID": c.tracking_id,
@@ -190,7 +192,7 @@ with tab_history:
                     "Priority": c.final_priority,
                     "Status": c.status,
                     "Est. Hours": c.predicted_duration_hours,
-                    "Demo": c.is_demo,
+                    "Record Type": "Sample / Demo" if c.is_demo else "Live Submission",
                     "Submitted": c.created_at.strftime("%Y-%m-%d %H:%M"),
                 }
                 for c in rows

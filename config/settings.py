@@ -24,17 +24,31 @@ SCREENSHOTS_DIR = DOCS_DIR / "screenshots"
 DIAGRAMS_DIR = DOCS_DIR / "diagrams"
 
 
+def _get_setting(key: str, default: str = "") -> str:
+    """Read setting from environment first, then Streamlit secrets if available."""
+    val = os.getenv(key)
+    if val is not None and val != "":
+        return val
+    try:
+        import streamlit as st
+        if key in st.secrets:
+            return str(st.secrets[key])
+    except Exception:
+        pass
+    return default
+
+
 def build_database_url() -> str:
-    """Resolve DATABASE_URL from env or safely construct it from PG_* variables."""
-    explicit_url = os.getenv("DATABASE_URL", "").strip()
+    """Resolve DATABASE_URL from env/secrets or safely construct it from PG_* variables."""
+    explicit_url = _get_setting("DATABASE_URL", "").strip()
     if explicit_url:
         return explicit_url
 
-    pg_user = os.getenv("PG_USER", "postgres").strip()
-    pg_password = os.getenv("PG_PASSWORD", "postgres")
-    pg_host = os.getenv("PG_HOST", "localhost").strip()
-    pg_port = int(os.getenv("PG_PORT", "5432"))
-    pg_db = os.getenv("PG_DB", "civicpulse_db").strip()
+    pg_user = _get_setting("PG_USER", "postgres").strip()
+    pg_password = _get_setting("PG_PASSWORD", "postgres")
+    pg_host = _get_setting("PG_HOST", "localhost").strip()
+    pg_port = int(_get_setting("PG_PORT", "5432"))
+    pg_db = _get_setting("PG_DB", "civicpulse_db").strip()
 
     return URL.create(
         drivername="postgresql+psycopg2",
@@ -47,6 +61,6 @@ def build_database_url() -> str:
 
 
 DATABASE_URL = build_database_url()
-APP_SECRET_KEY = os.getenv("APP_SECRET_KEY", "dev-only-secret-key-change-in-prod")
-DEFAULT_ADMIN_EMAIL = os.getenv("DEFAULT_ADMIN_EMAIL", "admin@civicpulse.local")
-DEFAULT_ADMIN_PASSWORD = os.getenv("DEFAULT_ADMIN_PASSWORD", "ChangeMeAdmin!2026")
+APP_SECRET_KEY = _get_setting("APP_SECRET_KEY", "dev-only-secret-key-change-in-prod")
+DEFAULT_ADMIN_EMAIL = _get_setting("DEFAULT_ADMIN_EMAIL", "admin@civicpulse.local")
+DEFAULT_ADMIN_PASSWORD = _get_setting("DEFAULT_ADMIN_PASSWORD", "ChangeMeAdmin!2026")

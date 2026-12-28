@@ -19,21 +19,51 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from components.theme import apply_civic_theme, render_sidebar_auth_status  # noqa: E402
 from config.settings import EVAL_DIR, MODELS_DIR, PROCESSED_DATA_DIR  # noqa: E402
+from src.database.connection import get_db_session  # noqa: E402
+from src.database.models import HistoricalGrievance  # noqa: E402
+from src.preprocessing.pipeline import SEASON_MAP  # noqa: E402
 
 st.set_page_config(page_title="Urban Intelligence — CivicPulse AI", layout="wide")
 apply_civic_theme()
 render_sidebar_auth_status()
 
 st.title("Urban Intelligence & Hotspot Analytics")
-st.caption(
-    "Source: Historical NYC 311 Service Requests (2024 stratified sample, 75,000 records). "
-    "Note: Complaint density reflects reported issues and is influenced by population density and reporting behavior."
-)
 
 
 @st.cache_data
-def load_historical_data() -> pd.DataFrame:
-    return pd.read_parquet(PROCESSED_DATA_DIR / "nyc_311_cleaned.parquet")
+def load_historical_data():
+    parquet_path = PROCESSED_DATA_DIR / "nyc_311_cleaned.parquet"
+    if parquet_path.exists():
+        return pd.read_parquet(parquet_path), "parquet"
+    try:
+        with get_db_session() as session:
+            rows = session.query(HistoricalGrievance).limit(10000).all()
+            if not rows:
+                return pd.DataFrame(), "missing"
+            df_db = pd.DataFrame([
+                {
+                    "unique_key": r.unique_key,
+                    "created_date": r.created_date,
+                    "closed_date": r.closed_date,
+                    "agency": r.agency,
+                    "complaint_type": r.complaint_type,
+                    "target_category": r.target_category,
+                    "descriptor": r.descriptor,
+                    "location_type": r.location_type,
+                    "borough": r.borough,
+                    "latitude": r.latitude,
+                    "longitude": r.longitude,
+                    "status": r.status,
+                    "resolution_hours": r.resolution_hours,
+                }
+                for r in rows
+            ])
+            df_db["created_date"] = pd.to_datetime(df_db["created_date"])
+            df_db["month"] = df_db["created_date"].dt.month
+            df_db["season"] = df_db["month"].map(SEASON_MAP)
+            return df_db, "postgres"
+    except Exception:
+        return pd.DataFrame(), "missing"
 
 
 @st.cache_resource
@@ -48,7 +78,24 @@ def load_unsup_results():
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-df = load_historical_data()
+df, data_source = load_historical_data()
+if df.empty:
+    st.warning(
+        "Historical NYC 311 data is not available yet in `data/processed/nyc_311_cleaned.parquet` "
+        "or the `historical_grievances` database table. See `RUN_AND_DEPLOY.md` to acquire and "
+        "preprocess the dataset or seed the database."
+    )
+    st.stop()
+
+source_label = (
+    f"Historical NYC 311 Service Requests (2024 stratified sample, {len(df):,} records from Parquet)."
+    if data_source == "parquet"
+    else f"Historical NYC 311 Service Requests (sample of {len(df):,} records from PostgreSQL)."
+)
+st.caption(
+    f"Source: {source_label} "
+    "Note: Complaint density reflects reported issues and is influenced by population density and reporting behavior."
+)
 km_bundle = load_kmeans()
 unsup_res = load_unsup_results()
 

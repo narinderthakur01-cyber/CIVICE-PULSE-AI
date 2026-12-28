@@ -34,6 +34,12 @@ def apply_civic_theme() -> None:
             margin: 0 0 0.4rem 0;
             font-size: 1.85rem;
         }
+        .civic-banner p.civic-subtitle {
+            color: #F8FAFC;
+            margin: 0 0 0.5rem 0;
+            font-size: 1.08rem;
+            font-weight: 600;
+        }
         .civic-banner p {
             color: #CBD5E1;
             margin: 0;
@@ -78,7 +84,7 @@ def render_sidebar_auth_status() -> None:
     """Display active session user and logout button in the sidebar."""
     with st.sidebar:
         st.markdown("### CivicPulse AI")
-        st.caption("Urban Grievance & Problem Analytics")
+        st.caption("Public Grievance Management & Urban Analytics")
         st.divider()
         user = st.session_state.get("auth_user")
         if user:
@@ -91,6 +97,5 @@ def render_sidebar_auth_status() -> None:
             st.info("Sign in on the **Home** page to access Citizen or Administrator portals.")
         st.divider()
         st.caption(
-            "Academic Prototype (8th Sem B.Tech CSE). "
-            "Not affiliated with any official government agency."
+            "Academic prototype. Not affiliated with any official government agency."
         )

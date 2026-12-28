@@ -57,7 +57,7 @@ with get_db_session() as session:
             "Priority": c.final_priority,
             "Status": c.status,
             "Remarks": c.resolution_remarks or "",
-            "Demo": c.is_demo,
+            "Record Type": "Sample / Demo" if c.is_demo else "Live Submission",
             "Created": c.created_at,
         }
         for c in all_complaints
@@ -106,8 +106,10 @@ if search_f.strip():
 
 display_cols = [
     "Tracking ID", "Title", "Category", "Borough", "Department",
-    "Priority", "Status", "Est. Hours", "Demo", "Created"
+    "Priority", "Status", "Est. Hours", "Record Type", "Created"
 ]
+if (filtered["Record Type"] == "Sample / Demo").any():
+    st.caption("Records marked **Sample / Demo** are seeded demonstration entries.")
 st.dataframe(filtered[display_cols], hide_index=True, use_container_width=True)
 
 csv_bytes = filtered[display_cols].to_csv(index=False).encode("utf-8")
